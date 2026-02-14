@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation History - AI Agent Evaluator</title>
+    <meta name="description" content="View past agent evaluation results and track compliance over time">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Evaluation History</h1>
+                <p class="subtitle">Review past agent evaluations and track compliance</p>
+                <div class="badge-container">
+                    <a href="index.html" class="badge badge-policy" style="text-decoration: none;">← Back to
+                        Evaluator</a>
+                    <a href="quick-test.html" class="badge badge-safety" style="text-decoration: none;">⚡ Quick Test</a>
+                    <button onclick="exportUtils.exportAllFromBackend()" class="badge badge-audit"
+                        style="cursor: pointer; border: none; font-family: inherit;">📥 Export All to CSV</button>
+                    <a href="scenario_builder.html" class="badge badge-safety">Create Scenario</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Summary Stats -->
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">📊</span>
+                        Summary Statistics
+                    </h2>
+                </div>
+
+                <div class="result-metrics">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Evaluations</div>
+                        <div id="total-evaluations" class="metric-value" style="color: var(--color-primary);">0</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Passed</div>
+                        <div id="total-passed" class="metric-value pass">0</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Failed</div>
+                        <div id="total-failed" class="metric-value fail">0</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Pass Rate</div>
+                        <div id="pass-rate" class="metric-value" style="color: var(--color-primary);">0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filters -->
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">🔍</span>
+                        Filters
+                    </h2>
+                </div>
+
+                <div class="metadata-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="form-group">
+                        <label for="filter-scenario" class="label">Scenario</label>
+                        <select id="filter-scenario" class="select">
+                            <option value="">All Scenarios</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filter-result" class="label">Result</label>
+                        <select id="filter-result" class="select">
+                            <option value="">All Results</option>
+                            <option value="PASS">PASS Only</option>
+                            <option value="FAIL">FAIL Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filter-agent" class="label">Agent</label>
+                        <input type="text" id="filter-agent" class="input" placeholder="Filter by agent name...">
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button id="clear-filters" class="btn-secondary" style="width: 100%;">Clear Filters</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History List -->
+            <section class="card">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2 class="section-title">
+                            <span class="section-number">📋</span>
+                            Evaluation History
+                        </h2>
+                        <p class="section-description" id="showing-count">Showing 0 evaluations</p>
+                    </div>
+                    <div style="display: flex; gap: var(--spacing-sm);">
+                        <button id="export-history" class="btn-secondary">📥 Export JSON</button>
+                        <button id="clear-history" class="btn-secondary"
+                            style="background: var(--color-error-bg); color: var(--color-error);">🗑️ Clear All</button>
+                    </div>
+                </div>
+
+                <div id="history-list"></div>
+
+                <!-- Empty State -->
+                <div id="empty-state"
+                    style="text-align: center; padding: var(--spacing-xxl); color: var(--color-text-muted); display: none;">
+                    <div style="font-size: 4rem; margin-bottom: var(--spacing-md);">📭</div>
+                    <h3 style="color: var(--color-text-secondary); margin-bottom: var(--spacing-sm);">No Evaluations Yet
+                    </h3>
+                    <p>Run some evaluations to see them here!</p>
+                    <a href="index.html" class="btn-primary"
+                        style="display: inline-block; margin-top: var(--spacing-lg); text-decoration: none;">Run
+                        Evaluation</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer-text">
+                History is stored locally in your browser. Last 100 evaluations are kept.
+            </p>
+        </footer>
+    </div>
+
+    <script src="export-utils.js"></script>
+    <script src="history.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+</head>
+
+<body>
+    <h1>Testing Backend API</h1>
+    <div id="results"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+        const resultsDiv = document.getElementById('results');
+
+        async function testAPI() {
+            resultsDiv.innerHTML = '<p>Testing backend...</p>';
+
+            try {
+                // Test health
+                const healthRes = await fetch(`${API_BASE}/health`);
+                const health = await healthRes.json();
+                resultsDiv.innerHTML += `<p>✅ Health: ${JSON.stringify(health)}</p>`;
+
+                // Test scenarios
+                const scenariosRes = await fetch(`${API_BASE}/scenarios`);
+                const scenarios = await scenariosRes.json();
+                resultsDiv.innerHTML += `<p>✅ Scenarios: ${scenarios.length} found</p>`;
+                resultsDiv.innerHTML += `<pre>${JSON.stringify(scenarios, null, 2)}</pre>`;
+
+                // Test personas
+                const personasRes = await fetch(`${API_BASE}/personas`);
+                const personas = await personasRes.json();
+                resultsDiv.innerHTML += `<p>✅ Personas: ${personas.length} found</p>`;
+                resultsDiv.innerHTML += `<pre>${JSON.stringify(personas, null, 2)}</pre>`;
+
+            } catch (error) {
+                resultsDiv.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+                console.error('API Test Error:', error);
+            }
+        }
+
+        testAPI();
+    </script>
+</body>
+
+</html>

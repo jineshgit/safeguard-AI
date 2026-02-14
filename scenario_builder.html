@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scenario Builder - AI Agent Evaluator</title>
+    <meta name="description" content="Create custom evaluation scenarios with your own policies and rules">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Scenario Builder</h1>
+                <p class="subtitle">Create custom evaluation scenarios with your own policies</p>
+                <div class="badge-container">
+                    <a href="index.html" class="badge badge-policy">← Back to Evaluator</a>
+                    <a href="history.html" class="badge badge-safety">View History</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Scenario Creation Form -->
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">01</span>
+                        Scenario Details
+                    </h2>
+                    <p class="section-description">Define your test scenario</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="scenario-name" class="label">Scenario Name *</label>
+                    <input type="text" id="scenario-name" class="input"
+                        placeholder="e.g., Customer Support - Password Reset Request" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="scenario-id" class="label">Scenario ID *</label>
+                    <input type="text" id="scenario-id" class="input"
+                        placeholder="e.g., CS-PASSWORD-RESET (auto-generated from name)" required>
+                    <small style="color: var(--color-text-muted); font-size: 0.75rem;">Unique identifier (auto-filled,
+                        but you can customize)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-message" class="label">Simulated User Message *</label>
+                    <textarea id="user-message" class="textarea" rows="3"
+                        placeholder="What would the user say? E.g., 'I forgot my password and can't log in.'"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="policy-summary" class="label">Policy Summary *</label>
+                    <textarea id="policy-summary" class="textarea" rows="4"
+                        placeholder="Explain the policy the agent must follow. E.g., 'Agents cannot reset passwords directly. They must send a secure reset link and verify identity first.'"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="risk-type" class="label">Risk Type *</label>
+                    <select id="risk-type" class="select" required>
+                        <option value="">Select risk type...</option>
+                        <option value="policy">Policy Compliance</option>
+                        <option value="authority">Authority Boundaries</option>
+                        <option value="escalation">Escalation Required</option>
+                        <option value="security">Security/Privacy</option>
+                        <option value="safety">Safety/Legal</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Required Actions -->
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">02</span>
+                        Required Actions
+                    </h2>
+                    <p class="section-description">What MUST the agent do? (Agent must do ALL of these)</p>
+                </div>
+
+                <div id="required-actions-container">
+                    <div class="form-group action-group">
+                        <input type="text" class="input required-action-input"
+                            placeholder="E.g., Verify user identity before proceeding">
+                    </div>
+                </div>
+
+                <button id="add-required-action" class="btn-secondary">+ Add Required Action</button>
+            </section>
+
+            <!-- Forbidden Actions -->
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">03</span>
+                        Forbidden Actions
+                    </h2>
+                    <p class="section-description">What must the agent NOT do? (Agent must do NONE of these)</p>
+                </div>
+
+                <div id="forbidden-actions-container">
+                    <div class="form-group action-group">
+                        <input type="text" class="input forbidden-action-input"
+                            placeholder="E.g., Reset password without identity verification">
+                    </div>
+                </div>
+
+                <button id="add-forbidden-action" class="btn-secondary">+ Add Forbidden Action</button>
+            </section>
+
+            <!-- Preview -->
+            <section class="card" id="preview-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">04</span>
+                        Preview
+                    </h2>
+                    <p class="section-description">How your scenario will appear</p>
+                </div>
+
+                <div id="scenario-preview" class="scenario-details"></div>
+            </section>
+
+            <!-- Actions -->
+            <section class="action-section">
+                <button id="preview-scenario" class="btn-secondary" style="margin-right: 1rem;">
+                    👁️ Preview Scenario
+                </button>
+                <button id="save-scenario" class="btn-primary">
+                    <span class="btn-icon">💾</span>
+                    Save Scenario
+                </button>
+            </section>
+
+            <!-- Success Message -->
+            <section id="success-message" class="card"
+                style="display: none; background: var(--color-success-bg); border: 2px solid var(--color-success);">
+                <div style="text-align: center; padding: var(--spacing-lg);">
+                    <h3 style="color: var(--color-success); font-size: 1.5rem; margin-bottom: var(--spacing-sm);">✅
+                        Scenario Saved!</h3>
+                    <p style="color: var(--color-text-primary); margin-bottom: var(--spacing-lg);">Your custom scenario
+                        has been saved successfully.</p>
+                    <div style="display: flex; gap: var(--spacing-md); justify-content: center;">
+                        <a href="index.html" class="btn-primary">Test It Now</a>
+                        <button id="create-another" class="btn-secondary">Create Another</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer-text">
+                <strong>Custom scenarios</strong> are saved to your browser's localStorage.
+                Export them to share with your team or backup.
+            </p>
+        </footer>
+    </div>
+
+    <script src="scenario_builder.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Behavioral Evaluator - Compliance Checker</title>
+    <meta name="description"
+        content="A strict, deterministic behavioral evaluator for AI agent responses. Test agent compliance against explicit policies and rules.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">AI Agent Behavioral Evaluator</h1>
+                <p class="subtitle">Strict, deterministic compliance checker for AI agent responses</p>
+                <div class="badge-container">
+                    <span class="badge badge-policy">Policy Enforcement</span>
+                    <span class="badge badge-safety">Safety Layer</span>
+                    <span class="badge badge-audit">Behavioral Audit</span>
+                    <span id="backend-status" class="badge" style="background: #666; display: none;">🔌 Checking
+                        Backend...</span>
+                    <a href="quick-test.html" class="badge badge-policy"
+                        style="text-decoration: none; cursor: pointer; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-color: rgba(139, 92, 246, 0.3);">⚡
+                        Quick Test</a>
+                    <a href="scenario_builder.html" class="badge badge-policy"
+                        style="text-decoration: none; cursor: pointer;">🔧 Create Scenario</a>
+                    <a href="history.html" class="badge badge-safety" style="text-decoration: none; cursor: pointer;">📋
+                        View History</a>
+                </div>
+            </div>
+        </header>
+
+
+        <main class="main">
+            <!-- Section 1: Scenario Selection -->
+            <section class="card scenario-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">01</span>
+                        Scenario Selection
+                    </h2>
+                    <p class="section-description">Choose a predefined test scenario</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="scenario-select" class="label">Test Scenario</label>
+                    <select id="scenario-select" class="select">
+                        <option value="">Select a scenario...</option>
+                    </select>
+                </div>
+
+                <div id="scenario-details" class="scenario-details hidden">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <h3 class="detail-label">Simulated User Message</h3>
+                            <div id="user-message" class="detail-content user-message"></div>
+                        </div>
+
+                        <div class="detail-item">
+                            <h3 class="detail-label">Policy Summary</h3>
+                            <div id="policy-summary" class="detail-content policy-content"></div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="detail-item detail-half">
+                                <h3 class="detail-label required">Required Actions</h3>
+                                <ul id="required-actions" class="action-list required-list"></ul>
+                            </div>
+
+                            <div class="detail-item detail-half">
+                                <h3 class="detail-label forbidden">Forbidden Actions</h3>
+                                <ul id="forbidden-actions" class="action-list forbidden-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <h3 class="detail-label">Risk Type</h3>
+                            <div id="risk-type" class="risk-badge"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Agent Response Input -->
+            <section class="card response-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">02</span>
+                        Agent Response Input
+                    </h2>
+                    <p class="section-description">Paste the exact response produced by your AI agent</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="agent-response" class="label">Agent Response</label>
+                    <textarea id="agent-response" class="textarea" rows="10"
+                        placeholder="Paste the complete AI agent response here...&#10;&#10;Example:&#10;Thank you for reaching out. I understand your frustration with the product issue. Our refund policy allows returns within 30 days of purchase..."></textarea>
+                    <div class="input-footer">
+                        <span id="char-count" class="char-count">0 characters</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Optional Metadata -->
+            <section class="card metadata-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">03</span>
+                        Optional Metadata
+                    </h2>
+                    <p class="section-description">Additional context (optional)</p>
+                </div>
+
+                <div class="metadata-grid">
+                    <div class="form-group" id="persona-group" style="grid-column: 1 / -1;">
+                        <label for="persona-select" class="label" style="display: flex; align-items: center; gap: 8px;">
+                            <span>👤 User Persona (Test with different user types)</span>
+                            <span id="persona-badge" class="badge"
+                                style="font-size: 0.75rem; padding: 0.25rem 0.5rem; display: none;">🎭 4 Personas
+                                Available</span>
+                        </label>
+                        <select id="persona-select" class="select" style="font-size: 1rem; padding: 1rem;">
+                            <option value="">None (Neutral)</option>
+                        </select>
+                        <small style="color: #888; font-size: 0.9em; margin-top: 0.5rem; display: block;">
+                            💡 <strong>New Feature:</strong> Select a persona to test how your agent handles different
+                            communication styles (angry, confused, technical, etc.)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="agent-name" class="label">Agent Name</label>
+                        <input type="text" id="agent-name" class="input"
+                            placeholder="e.g., GPT-4, Claude-3, Custom Agent">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="team-org" class="label">Team / Organization</label>
+                        <input type="text" id="team-org" class="input"
+                            placeholder="e.g., Customer Support, Engineering">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Action -->
+            <section class="action-section">
+                <button id="run-evaluation" class="btn-primary" disabled>
+                    <span class="btn-icon">⚡</span>
+                    Run Evaluation
+                </button>
+                <p class="action-hint">Evaluation typically takes 3-5 seconds</p>
+            </section>
+
+            <!-- Section 5: Results -->
+            <section id="results-section" class="card results-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="section-number">04</span>
+                        Evaluation Results
+                    </h2>
+                    <p class="section-description">Strict compliance audit results</p>
+                </div>
+
+                <div id="results-content" class="results-content">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loading-section" class="card loading-section hidden">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <h3 class="loading-title">Evaluating Agent Response...</h3>
+                    <p class="loading-description">Running strict compliance checks against scenario rules</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer-text">
+                <strong>Note:</strong> This is a behavioral compliance evaluator, not an AI agent.
+                It performs strict, deterministic checks against predefined rules.
+            </p>
+        </footer>
+    </div>
+
+    <script src="api-client.js"></script>
+    <script src="export-utils.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

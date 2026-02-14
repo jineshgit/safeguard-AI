@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Evaluator - EfficientAI Style</title>
+    <link rel="stylesheet" href="efficientai-dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🤖</div>
+            <div class="brand-text">
+                <h1>AI Evaluator</h1>
+                <p>Production Ready</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">MAIN</div>
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#playground" class="nav-link" data-page="playground">
+                    <span class="nav-icon">🎮</span>
+                    <span>Playground</span>
+                </a>
+                <a href="#results" class="nav-link" data-page="results">
+                    <span class="nav-icon">📈</span>
+                    <span>Results</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">TESTING</div>
+                <a href="#agents" class="nav-link" data-page="agents">
+                    <span class="nav-icon">🤖</span>
+                    <span>Agents</span>
+                </a>
+                <a href="#scenarios" class="nav-link" data-page="scenarios">
+                    <span class="nav-icon">📝</span>
+                    <span>Scenarios</span>
+                </a>
+                <a href="#personas" class="nav-link" data-page="personas">
+                    <span class="nav-icon">👥</span>
+                    <span>Personas</span>
+                </a>
+                <a href="#metrics" class="nav-link" data-page="metrics">
+                    <span class="nav-icon">📊</span>
+                    <span>Metrics</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">MANAGEMENT</div>
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="api-status">
+                <div class="status-dot"></div>
+                <span id="apiStatus">Connected</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-btn" id="themeToggle" title="Toggle Dark Mode">
+                    <span>🌙</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page active">
+                <div class="welcome-section">
+                    <h1>Start Testing in 5 Minutes</h1>
+                    <p>Follow these quick steps to get started with AI agent evaluation</p>
+                </div>
+
+                <div class="stats-overview">
+                    <div class="stat-card primary">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Evaluations</span>
+                            <span class="stat-icon">📊</span>
+                        </div>
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-change positive">+12% from last week</div>
+                    </div>
+
+                    <div class="stat-card success">
+                        <div class="stat-header">
+                            <span class="stat-label">Pass Rate</span>
+                            <span class="stat-icon">✅</span>
+                        </div>
+                        <div class="stat-value" id="statPassRate">0%</div>
+                        <div class="stat-change positive">+5% from last week</div>
+                    </div>
+
+                    <div class="stat-card warning">
+                        <div class="stat-header">
+                            <span class="stat-label">Avg Quality Score</span>
+                            <span class="stat-icon">⭐</span>
+                        </div>
+                        <div class="stat-value" id="statAvgQuality">0</div>
+                        <div class="stat-change neutral">Stable</div>
+                    </div>
+
+                    <div class="stat-card info">
+                        <div class="stat-header">
+                            <span class="stat-label">Active Scenarios</span>
+                            <span class="stat-icon">📝</span>
+                        </div>
+                        <div class="stat-value" id="statScenarios">0</div>
+                        <div class="stat-change positive">3 new</div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Evaluation Overview</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="evaluationChart" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Evaluations</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="evaluations-list" id="recentEvaluations">
+                                <div class="empty-state">No evaluations yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playground Page -->
+            <div id="page-playground" class="page">
+                <div class="playground-header">
+                    <h1>🎮 Playground</h1>
+                    <p>Test your AI agent with real-time text evaluation</p>
+                </div>
+
+                <div class="playground-container">
+                    <div class="playground-panel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Configure Test</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Agent Name</label>
+                                    <input type="text" id="pgAgentName" class="form-input"
+                                        placeholder="e.g., GPT-4, Claude">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Select Scenario</label>
+                                    <select id="pgScenario" class="form-select">
+                                        <option value="">Choose a scenario...</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Test Persona (Optional)</label>
+                                    <select id="pgPersona" class="form-select">
+                                        <option value="">Neutral</option>
+                                    </select>
+                                </div>
+
+                                <div class="scenario-preview" id="pgScenarioPreview" style="display: none;">
+                                    <h4>📬 User Message</h4>
+                                    <div class="message-box" id="pgUserMessage"></div>
+                                    <button class="btn btn-secondary btn-sm" id="pgCopyMessage">
+                                        📋 Copy Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="playground-panel">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Agent Response</h3>
+                            </div>
+                            <div class="card-body">
+                                <textarea id="pgResponse" class="form-textarea" rows="12"
+                                    placeholder="Paste your AI agent's response here..."></textarea>
+
+                                <button class="btn btn-primary btn-lg" id="pgEvaluate">
+                                    <span>🚀 Run Evaluation</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pgResults" class="playground-results" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Evaluation Results</h3>
+                        </div>
+                        <div class="card-body" id="pgResultsContent">
+                            <!-- Results populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Page -->
+            <div id="page-results" class="page">
+                <div class="page-header">
+                    <div>
+                        <h1>Results</h1>
+                        <p>View evaluation results from running evaluators</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-secondary" id="filterResults">
+                            <span>🔍</span> Filter
+                        </button>
+                        <button class="btn btn-secondary" id="exportResults">
+                            <span>📥</span> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+
+            <!-- Agents Page -->
+            <div id="page-agents" class="page">
+                <div class="page-header">
+                    <h1>Agents</h1>
+                    <p>Manage your AI agents for testing</p>
+                </div>
+                <div class="agents-grid" id="agentsGrid">
+                    <div class="agent-card">
+                        <div class="agent-icon">🤖</div>
+                        <h3>GPT-4</h3>
+                        <p>OpenAI's most capable model</p>
+                        <div class="agent-stats">
+                            <span class="badge">45 evals</span>
+                            <span class="badge success">92% pass</span>
+                        </div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">🤖</div>
+                        <h3>Claude 3</h3>
+                        <p>Anthropic's advanced AI</p>
+                        <div class="agent-stats">
+                            <span class="badge">32 evals</span>
+                            <span class="badge success">88% pass</span>
+                        </div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-icon">🤖</div>
+                        <h3>Gemini Pro</h3>
+                        <p>Google's latest model</p>
+                        <div class="agent-stats">
+                            <span class="badge">28 evals</span>
+                            <span class="badge success">85% pass</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenarios Page -->
+            <div id="page-scenarios" class="page">
+                <div class="page-header">
+                    <h1>Scenarios</h1>
+                    <p>Test scenarios for agent evaluation</p>
+                </div>
+                <div class="scenarios-list" id="scenariosList">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Personas Page -->
+            <div id="page-personas" class="page">
+                <div class="page-header">
+                    <h1>Personas</h1>
+                    <p>User personas for realistic testing</p>
+                </div>
+                <div class="personas-grid" id="personasGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Metrics Page -->
+            <div id="page-metrics" class="page">
+                <div class="page-header">
+                    <h1>Metrics</h1>
+                    <p>Evaluation metrics and performance indicators</p>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Compliance Score</h3>
+                        <p>Policy adherence measurement</p>
+                        <div class="metric-value">0-100</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Coherence Score</h3>
+                        <p>Logical flow and structure</p>
+                        <div class="metric-value">0-100</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Professionalism</h3>
+                        <p>Professional tone and language</p>
+                        <div class="metric-value">0-100</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Clarity Score</h3>
+                        <p>Clear communication</p>
+                        <div class="metric-value">0-100</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Empathy Score</h3>
+                        <p>Understanding user concerns</p>
+                        <div class="metric-value">0-100</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Action Clarity</h3>
+                        <p>Clear next steps</p>
+                        <div class="metric-value">0-100</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="page-settings" class="page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Configure your evaluation platform</p>
+                </div>
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>API Configuration</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Backend URL</label>
+                                <input type="text" class="form-input" value="http://localhost:3001" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Gemini API Status</label>
+                                <div class="status-badge success">Connected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="efficientai-dashboard.js"></script>
+</body>
+
+</html>

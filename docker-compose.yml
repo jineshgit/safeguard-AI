@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # Backend API
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./backend/evaluations.db:/app/evaluations.db
+      - ./backend/uploads:/app/uploads
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    image: python:3.9-slim
+    working_dir: /app
+    command: python -m http.server 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+
+networks:
+  default:
+    driver: bridge
